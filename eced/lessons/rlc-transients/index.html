@@ -1,1 +1,49 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore energy exchange, initial conditions and the three damping regimes."><title>RLC damping and step response · ECED Learning Lab</title><link rel="stylesheet" href="../../shared/lesson.css"><link rel="stylesheet" href="../../shared/module4.css?v=1.0.1"><link rel="stylesheet" href="../../../shared/vendor/katex-0.16.22/katex.min.css"><link rel="stylesheet" href="../../../shared/math-v1.css"><script defer src="../../../shared/vendor/katex-0.16.22/katex.min.js"></script><script defer src="../../../shared/math-v1.js"></script></head><body><main><a class="back" href="../../">← ECED course hub</a><div class="eyebrow">Module 4 · CO4 · Live lesson</div><h1>RLC damping and step response</h1><p class="sub">Explore energy exchange, initial conditions and the three damping regimes.</p><p class="meta">Prerequisite: First-order transients; second-order equations · Suggested activity: 25 minutes</p><noscript><p>Enable JavaScript to change parameters and view calculations.</p></noscript><div class="layout"><aside class="panel controls"><h2>Predict, then explore</h2><p id="prompt" class="hint"></p><a class="jump" href="#visual">Jump to circuit and graphs ↓</a><div id="presets" class="presets"></div><div id="controls" class="controlgrid"></div><p id="error" class="error" role="status"></p><button id="reset">Reset example</button></aside><div class="content"><div id="metrics" class="metrics" aria-live="polite"></div><section id="visual" class="panel"><h2>Circuit and response</h2><div id="schematic" class="plot"></div><p id="plotnote" class="caption"></p><div id="plot" class="plot"></div><div id="plot2" class="plot"></div><div id="interpretation" class="notice" aria-live="polite"></div></section><section class="panel"><h2>Calculation step by step</h2><p class="caption">SI units internally. Display rounding does not affect the solution.</p><div id="equations" class="equations"></div></section><section class="panel"><h2>Predict and explain</h2><div id="checks"></div><h3>Record your observation</h3><p>Sketch the circuit, list your values with units, predict the result, then explain one change you observed.</p><div class="blank"></div><div class="blank"></div></section><section class="panel"><h2>Model and lab connection</h2><div id="modelnote" class="modelnote"></div><div class="linklist"><a href="../first-order-transients/">RC and RL transients</a><a href="../rlc-transients/">RLC damping</a><a href="../differential-model/">Differential modelling</a><a href="../resonance-bandwidth/">Resonance and Q</a><a href="../bode-filters/">Bode plots</a><a href="../../lab-preparation/">Lab preparation</a><a href="../../">Course hub</a></div></section></div></div><footer>S. Parthasarathi · Department of Mechatronics · Thiagarajar College of Engineering</footer></main><script>window.MODULE4_ID="rlc-transients";</script><script src="../../shared/module4-models.js?v=1.0.1"></script><script src="../../shared/module4-ui.js?v=1.0.1"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore energy exchange, initial conditions and the three damping regimes."><title>RLC damping and step response · ECED Learning Lab</title><link rel="stylesheet" href="../../shared/lesson.css"><link rel="stylesheet" href="../../shared/module4.css?v=1.0.2"><link rel="stylesheet" href="../../../shared/vendor/katex-0.16.22/katex.min.css"><link rel="stylesheet" href="../../../shared/math-v1.css"><script defer src="../../../shared/vendor/katex-0.16.22/katex.min.js"></script><script defer src="../../../shared/math-v1.js"></script></head><body><main><a class="back" href="../../">← ECED course hub</a><div class="eyebrow">Module 4 · CO4 · Live lesson</div><h1>RLC damping and step response</h1><p class="sub">Explore energy exchange, initial conditions and the three damping regimes.</p><p class="meta">Prerequisite: First-order transients; second-order equations · Suggested activity: 25 minutes</p><noscript><p>Enable JavaScript to change parameters and view calculations.</p></noscript><div class="layout"><aside class="panel controls"><h2>Predict, then explore</h2><p id="prompt" class="hint"></p><a class="jump" href="#visual">Jump to circuit and graphs ↓</a><div id="presets" class="presets"></div><div id="controls" class="controlgrid"></div><p id="error" class="error" role="status"></p><button id="reset">Reset example</button></aside><div class="content"><div id="metrics" class="metrics" aria-live="polite"></div><section id="visual" class="panel"><h2>Circuit and response</h2><div id="schematic" class="plot"></div><p id="plotnote" class="caption"></p>
+<div id="response-inspector" class="response-inspector" hidden>
+<label for="response-time">Inspect both plots at the same time</label>
+<input id="response-time" type="range" min="0" max="600" value="0">
+<div class="response-values">
+<output id="response-t" for="response-time"></output>
+<output id="response-v" for="response-time"></output>
+<output id="response-i" for="response-time"></output>
+</div>
+</div>
+<div id="plot" class="plot"></div><div id="plot2" class="plot"></div><div id="interpretation" class="notice" aria-live="polite"></div></section>
+<section class="panel" id="rlc-resources">
+<h2>Explore the response and derive the equation</h2>
+<p>Predict which preset crosses 10 V before settling, then test your prediction.</p>
+<p><a href="rlc-interactive.html">Open the interactive Visualize lesson</a></p>
+<details class="explain">
+<summary>Watch the 77-second Manim derivation</summary>
+<video controls playsinline preload="none" poster="rlc-poster.webp" style="display:block;width:100%;margin-top:12px">
+<source src="rlc-damping.mp4" type="video/mp4">
+<track kind="captions" src="rlc-damping.vtt" srclang="en" label="English" default>
+<a href="rlc-damping.mp4">Download the derivation video</a>
+</video>
+</details>
+<details class="explain">
+<summary>Read the derivation transcript</summary>
+<p>Choose a clockwise current and use passive voltage drops. Kirchhoff’s voltage law gives
+<code>Vₛ = Ri + L di/dt + v꜀</code>. Substitute <code>i = C dv꜀/dt</code> to get
+<code>LC d²v꜀/dt² + RC dv꜀/dt + v꜀ = Vₛ</code>.</p>
+<p>The homogeneous equation has characteristic polynomial
+<code>s² + 2αs + ω₀² = 0</code>, with <code>α = R/(2L)</code> and
+<code>ω₀ = 1/√(LC)</code>. The damping ratio <code>ζ = α/ω₀</code> determines whether the poles are complex conjugates, repeated real poles, or distinct real poles.</p>
+<p>The video compares three responses for 100 mH and 100 µF driven by a 10 V step, with zero initial voltage and current. The underdamped trace overshoots, and all three approach 10 V.</p>
+</details>
+</section>
+<section class="panel" id="lab4-observation">
+<h2>Lab 4 extension · Compare damping</h2>
+<ol>
+<li>Set the source to 10 V and both initial values to zero. Keep the inductor at 100 mH and the capacitor at 100 µF.</li>
+<li>Choose a damping preset. Move the time cursor and record resistance, time, capacitor voltage, and inductor current with units.</li>
+<li>Repeat for the other presets at the same time in milliseconds. Each preset can change the plotted time window. Use the displayed time to get as close as the cursor permits.</li>
+<li>Explain which trace crosses the final value and what happens to settling as you raise the resistance above critical.</li>
+</ol>
+<details class="explain">
+<summary>See a worked observation</summary>
+<p>At critical damping, <strong>R ≈ 63.25 Ω</strong>. At the midpoint of the plot, <strong>t ≈ 12.649 ms</strong>, the capacitor voltage is <strong>9.0842 V</strong> and the inductor current is <strong>23.168 mA</strong>. Compare other presets near that same time. Use the full voltage curve to identify overshoot.</p>
+</details>
+<p><a href="../../lab-preparation/#experiment-04">Open the Lab 4 preparation guide</a></p>
+</section>
+<section class="panel"><h2>Calculation step by step</h2><p class="caption">SI units internally. Display rounding does not affect the solution.</p><div id="equations" class="equations"></div></section><section class="panel"><h2>Predict and explain</h2><div id="checks"></div><h3>Record your observation</h3><p>Sketch the circuit, list your values with units, predict the result, then explain one change you observed.</p><div class="blank"></div><div class="blank"></div></section><section class="panel"><h2>Model and lab connection</h2><div id="modelnote" class="modelnote"></div><div class="linklist"><a href="../first-order-transients/">RC and RL transients</a><a href="../rlc-transients/">RLC damping</a><a href="../differential-model/">Differential modelling</a><a href="../resonance-bandwidth/">Resonance and Q</a><a href="../bode-filters/">Bode plots</a><a href="../../lab-preparation/">Lab preparation</a><a href="../../">Course hub</a></div></section></div></div><footer>S. Parthasarathi · Department of Mechatronics · Thiagarajar College of Engineering</footer></main><script>window.MODULE4_ID="rlc-transients";</script><script src="../../shared/module4-models.js?v=1.0.1"></script><script src="../../shared/module4-ui.js?v=1.0.2"></script></body></html>
